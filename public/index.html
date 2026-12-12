@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kaaram Podi · Restaurant OS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Telugu:ital@0;1&family=Hind:wght@400;500;600;700&family=Kalam:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+</head><body>
+<div id="login" class="screen"><div class="login-art"><div class="stamp">PURE VEG · RAIPUR</div><div class="telugu">కారం పొడి</div><h1>Restaurant OS.</h1><p>One room for the floor, kitchen, cashier and the table.</p><div class="kolam tiny"></div></div><div class="login-box"><span class="eyebrow">STAFF ACCESS</span><h2>Enter the room.</h2><p class="muted">Use a staff account to open the operating system.</p><form id="loginForm"><label>Username<input id="username" autocomplete="username" required></label><label>Password<input id="password" autocomplete="current-password" type="password" required></label><button class="btn primary wide" type="submit">Open POS →</button></form><div id="loginError" class="error hidden"></div><div class="demo-box"><b>Demo accounts</b><span>admin / admin123 · waiter / waiter123 · kitchen / kitchen123 · billing / billing123</span></div></div></div>
+<div id="app" class="hidden">
+<header class="topbar"><div class="brand"><div class="brand-mark">କ</div><div><b>Kaaram Podi</b><span>Restaurant operating system</span></div></div><div class="top-actions"><div id="livePill" class="live-pill"><i></i> Live</div><button id="globalTable" class="soft-btn">Table <b>—</b></button><button id="userMenu" class="profile"><span id="avatar">O</span><span><b id="userName">Owner</b><small id="userRole">Admin</small></span></button><button id="logout" class="icon-btn" title="Logout">↪</button></div></header>
+<div class="shell"><aside class="sidebar" id="sidebar"><div class="side-label">OPERATIONS</div><button data-view="dashboard" class="nav active"><span>◈</span> Command</button><button data-view="tables" class="nav"><span>▦</span> Tables</button><button data-view="waiter" class="nav"><span>✦</span> Waiter POS</button><button data-view="kitchen" class="nav"><span>◫</span> Kitchen</button><button data-view="billing" class="nav"><span>₹</span> Billing</button><div class="side-label">CONTROL</div><button data-view="menu" class="nav"><span>◌</span> Menu</button><button data-view="staff" class="nav"><span>◎</span> Staff</button><button data-view="reports" class="nav"><span>⌁</span> Reports</button><div class="sidebar-bottom"><div class="offer-strip">TODAY'S OFFER<br><b>GHEE + KAARAM DOSA</b><small>Fire it fresh. Ask for less kaaram.</small></div></div></aside>
+<main class="main"><div id="view"></div></main></div>
+</div>
+<div id="toast" class="toast"></div><div id="modalRoot"></div>
+<script src="/app.js"></script></body></html>
