@@ -242,17 +242,9 @@ function handleApi(req, res, url) {
     }).catch(function(e){ fail(res, 400, 'BAD_REQUEST', e.message); });
   }
 
-  const user = requireUser(req, res);
-  if (!user) return;
-
-  if (url.pathname === '/api/me' && req.method === 'GET') return ok(res, {user:user});
-  if (url.pathname === '/api/dashboard' && req.method === 'GET') return ok(res, dashboard());
   if (url.pathname === '/api/events' && req.method === 'GET') {
     const qToken = url.searchParams.get('token');
-    if (qToken && tokens.has(qToken)) {
-      req.headers.authorization = 'Bearer ' + qToken;
-    }
-    const eventUser = auth(req);
+    const eventUser = (qToken && tokens.get(qToken)) || auth(req);
     if (!eventUser) return fail(res, 401, 'AUTH_REQUIRED', 'Live connection requires login');
     res.writeHead(200, {'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-cache','Connection':'keep-alive','Access-Control-Allow-Origin':'*'});
     res.write('event: ready\\ndata: {}\\n\\n');
@@ -260,6 +252,12 @@ function handleApi(req, res, url) {
     req.on('close', function(){ sseClients.delete(res); });
     return;
   }
+
+  const user = requireUser(req, res);
+  if (!user) return;
+
+  if (url.pathname === '/api/me' && req.method === 'GET') return ok(res, {user:user});
+  if (url.pathname === '/api/dashboard' && req.method === 'GET') return ok(res, dashboard());
 
   if (url.pathname === '/api/tables' && req.method === 'GET') {
     return ok(res, db.tables.map(function(t){
