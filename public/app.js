@@ -86,6 +86,15 @@ function renderView(){
   }
 }
 
+function renderKots(kots){
+  if(!kots.length) return '<div class="empty">No active kitchen tickets.</div>';
+  return '<div class="request-list">'+kots.map(k=>{
+    const t=state.tables.find(x=>x.id===k.tableId);
+    const age=Math.max(0,Math.round((Date.now()-new Date(k.createdAt))/60000));
+    return '<div class="request-row"><div><span class="request-table">KOT #'+String(k.number).padStart(3,'0')+'</span><b>Table '+(t?.number||'?')+' · Round '+String(k.round).padStart(2,'0')+'</b><small>'+k.items.map(i=>i.qty+'× '+esc(i.name)).join(' · ')+'</small></div><div class="request-actions"><span class="timer">'+age+' min</span><button class="btn tiny" data-dash-kot="'+k.id+'">'+esc(k.status)+'</button></div></div>';
+  }).join('')+'</div>';
+}
+
 function renderDashboard(){
   const d=state.dashboard||{};
   const pendingReq=state.requests.filter(r=>r.status==='PENDING');
@@ -97,6 +106,7 @@ function renderDashboard(){
   '<section class="panel"><div class="panel-head"><div><span class="eyebrow">CUSTOMER QUEUE</span><h3>Waiting requests</h3></div><button class="link-btn" id="allRequests">See requests →</button></div>'+renderRequestRows(pendingReq.slice(0,5))+'</section></div>'+
   '<section class="panel"><div class="panel-head"><div><span class="eyebrow">KITCHEN</span><h3>Active KOTs</h3></div><button class="link-btn" id="allKitchen">Open KDS →</button></div>'+renderKots(state.kitchen.filter(k=>!['SERVED','VOID'].includes(k.status)).slice(-6))+'</section>';
   $('#refreshBtn').onclick=async()=>{await loadCore();renderView()}; $('#allTables').onclick=()=>goto('tables'); $('#allRequests').onclick=()=>goto('waiter'); $('#allKitchen').onclick=()=>goto('kitchen');
+  bindTableMini();
 }
 function stat(label,value,sub,icon){return '<div class="stat"><div class="stat-icon">'+({tables:'▦',orders:'✦',hot:'◫',request:'!',rupee:'₹'}[icon]||'•')+'</div><span>'+label+'</span><strong>'+value+'</strong><small>'+sub+'</small></div>'}
 function tableMini(t){return '<button class="mini-table '+t.status.toLowerCase()+'" data-table="'+t.id+'"><b>T'+t.number+'</b><small>'+t.status.replace('_',' ')+'</small></button>'}
