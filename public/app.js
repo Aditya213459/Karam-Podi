@@ -67,16 +67,23 @@ async function boot(){
 }
 function showApp(){
   $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
-  $('#userName').textContent=state.user.name; $('#userRole').textContent=roleLabel(state.user.role);
+  if(!state.user) state.user={name:'Staff',role:'WAITER'};
+  $('#userName').textContent=state.user.name||'Staff'; $('#userRole').textContent=roleLabel(state.user.role);
   $('#avatar').textContent=(state.user.name||'O').slice(0,1).toUpperCase();
   renderView();
 }
 function logout(){sessionStorage.removeItem('kp_token');location.reload()}
 
 function renderView(){
-  setActiveNav();
-  const views={dashboard:renderDashboard,tables:renderTables,waiter:renderWaiter,kitchen:renderKitchen,billing:renderBilling,menu:renderMenu,staff:renderStaff,reports:renderReports};
-  (views[state.view]||renderDashboard)();
+  try{
+    setActiveNav();
+    const views={dashboard:renderDashboard,tables:renderTables,waiter:renderWaiter,kitchen:renderKitchen,billing:renderBilling,menu:renderMenu,staff:renderStaff,reports:renderReports};
+    (views[state.view]||renderDashboard)();
+  }catch(err){
+    console.error('POS render error:',err);
+    const view=$('#view');
+    if(view) view.innerHTML='<section class="fatal-panel"><span class="eyebrow">POS ERROR</span><h2>The screen could not render.</h2><p>'+esc(err?.message||err)+'</p><button class="btn primary" onclick="location.reload()">Reload POS</button></section>';
+  }
 }
 
 function renderDashboard(){
