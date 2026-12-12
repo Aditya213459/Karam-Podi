@@ -49,3 +49,7 @@ input,.input,.selectish,textarea,select{border:1px solid var(--line);background:
 .fatal-panel h2{font:400 34px Tiro Telugu,serif;margin:7px 0}
 .fatal-panel p{color:var(--muted);white-space:pre-wrap}
 @media(max-width:900px){.menu-toggle{display:block}.brand{flex:1}.topbar{justify-content:flex-start}}
+
+.startup-panel{max-width:760px;margin:40px auto;background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:var(--shadow)}
+.startup-panel h2{font:400 34px Tiro Telugu,serif;margin:8px 0}
+.startup-panel p{color:var(--muted);margin:0}
