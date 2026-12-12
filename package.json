@@ -1,0 +1,9 @@
+{
+  "name": "kaaram-podi-pos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Kaaram Podi restaurant operating system: waiter POS, kitchen, tables, billing, menu, staff and QR ordering.",
+  "main": "server.js",
+  "scripts": {"start":"node server.js","test":"node test/smoke.js"},
+  "engines": {"node": ">=18"}
+}
