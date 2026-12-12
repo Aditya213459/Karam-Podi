@@ -248,6 +248,12 @@ function handleApi(req, res, url) {
   if (url.pathname === '/api/me' && req.method === 'GET') return ok(res, {user:user});
   if (url.pathname === '/api/dashboard' && req.method === 'GET') return ok(res, dashboard());
   if (url.pathname === '/api/events' && req.method === 'GET') {
+    const qToken = url.searchParams.get('token');
+    if (qToken && tokens.has(qToken)) {
+      req.headers.authorization = 'Bearer ' + qToken;
+    }
+    const eventUser = auth(req);
+    if (!eventUser) return fail(res, 401, 'AUTH_REQUIRED', 'Live connection requires login');
     res.writeHead(200, {'Content-Type':'text/event-stream; charset=utf-8','Cache-Control':'no-cache','Connection':'keep-alive','Access-Control-Allow-Origin':'*'});
     res.write('event: ready\\ndata: {}\\n\\n');
     sseClients.add(res);
