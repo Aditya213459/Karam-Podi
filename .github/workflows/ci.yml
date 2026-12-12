@@ -1,0 +1,28 @@
+name: POS Smoke Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm test
+      - run: node server.js > /tmp/kaaram-podi.log 2>&1 & echo $! > /tmp/kp.pid
+      - run: |
+          for i in 1 2 3 4 5 6 7 8 9 10; do
+            curl -fsS http://127.0.0.1:3000/api/health && break
+            sleep 1
+          done
+      - run: |
+          curl -fsS http://127.0.0.1:3000/ >/dev/null
+          curl -fsS http://127.0.0.1:3000/customer >/dev/null
+          curl -fsS -X POST http://127.0.0.1:3000/api/login \
+            -H 'Content-Type: application/json' \
+            -d '{"username":"admin","password":"admin123"}' | grep -q '"ok":true'
